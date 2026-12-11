@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PresUniv Wrapped 2026</title>
 <meta name="claude:search" content="A full-screen graduation photobooth that plays like a year-in-review story: take photos with a countdown, then watch animated slides of campus-life stats over flowing liquid gradient backgrounds, a 3D trading card ripped from a foil pack, a receipt printed by a machine and a graduation personality. Edit every line, add stickers and filters, and save images or a video with music.">
 <style>
@@ -107,7 +107,7 @@ body.story #amb{opacity:.75}
 .hero .pill{font-size:17px;min-height:54px;padding:0 28px}
 .hero small{font-size:13px;color:rgba(255,255,255,.72)}
 .hero .lnk{font-size:14px}
-@media(orientation:portrait),(max-width:760px){#ov-intro{background:linear-gradient(transparent 40%,rgba(10,9,14,.6))}.hero{max-width:none;gap:14px;padding:20px}.hero h1{font-size:clamp(46px,13vw,72px)}.hero p{font-size:15px}.steps{display:none}.lnav .tags .chipg:first-child{display:none}}
+@media(orientation:portrait),(max-width:760px){#ov-intro{padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent 40%,rgba(10,9,14,.6))}.hero{max-width:none;gap:14px;padding:20px}.hero h1{font-size:clamp(46px,13vw,72px)}.hero p{font-size:15px}.steps{display:none}.lnav .tags .chipg:first-child{display:none}}
 </style>
   <div class="ov" id="ov-intro">
     <div class="grainfx"></div>
@@ -133,6 +133,10 @@ body.story #amb{opacity:.75}
 .seg button.on{background:#fff;color:#000}
 #shoot{width:86px;height:86px;border-radius:50%;border:6px solid #fff;background:var(--coral);box-shadow:0 0 0 6px rgba(255,255,255,.22);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
 #shoot:hover{transform:scale(1.06)}#shoot:disabled{opacity:.4}
+@media(max-width:760px){#ov-cam{padding:14px 12px calc(14px + env(safe-area-inset-bottom))}.camctl{gap:12px;width:100%}
+ .dock{border-radius:22px;padding:8px;gap:8px;width:100%;max-width:420px}.seg button{min-height:34px;padding:0 12px;font-size:13px}#mirror{min-height:38px;padding:0 14px;font-size:14px}
+ .shrow{display:grid!important;grid-template-columns:1fr auto 1fr;gap:14px!important;width:100%;max-width:420px;align-items:center}.shrow .pill{min-height:44px;padding:0 12px;font-size:15px}
+ #shoot{width:72px;height:72px;border-width:5px}#camsel{font-size:12px;max-width:80%}#ov-cam .lnk{font-size:14px}#count{font-size:min(50vh,70vw)}}
 #camsel{min-height:40px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid var(--line);padding:0 12px;font-size:13px;max-width:260px}
 #count{position:absolute;inset:0;display:grid;place-items:center;z-index:9;font:900 min(62vh,60vw)/1 Archivo;font-stretch:62%;color:var(--lime);-webkit-text-stroke:6px #111;pointer-events:none;transform:skewX(-11deg)}
 #count.tick{animation:tick .9s cubic-bezier(.2,.9,.3,1)}
@@ -163,7 +167,7 @@ body.story #amb{opacity:.75}
         <div class="seg" id="seg-shots" aria-label="Shots"><button data-v="1">1 photo</button><button data-v="4">4 photos</button></div>
         <button class="pill ghost" id="mirror" aria-pressed="true">Mirror</button>
       </div>
-      <div style="display:flex;align-items:center;gap:22px">
+      <div class="shrow" style="display:flex;align-items:center;gap:22px">
         <button class="pill ghost" id="flip">Flip</button>
         <button id="shoot" aria-label="Take photo"></button>
         <label class="pill ghost">Upload<input type="file" accept="image/*" multiple hidden class="up"></label>
@@ -228,14 +232,20 @@ input[type=range]{width:100%;accent-color:var(--lime)}
 @media(max-width:760px){.panel{top:auto;left:0;width:auto;max-height:72vh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(102%)}.panel.open{transform:none}
  .hud{padding:12px 14px 0}.lock{font-size:20px}.lock img{width:26px;height:26px}.ib{width:40px;height:40px}.nav{display:none}}
 @media(min-width:761px){.stage.drawer{right:420px}}
-:root{--hf:min(calc(100vh - 36px),177.78vw);--wf:calc(var(--hf) * 9 / 16)}
+:root{--vh:100vh;--hf:min(calc(var(--vh) - 36px),177.78vw);--wf:calc(var(--hf) * 9 / 16)}
+@supports(height:100dvh){:root{--vh:100dvh}}
 .stage.frame{inset:auto;top:50%;left:50%;width:var(--wf);height:var(--hf);transform:translate(-50%,-50%);border-radius:28px;box-shadow:0 40px 120px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08);transition:left .45s cubic-bezier(.2,.8,.2,1)}
 .stage.frame .hud{padding:14px 16px 0}.stage.frame .lock{font-size:20px}.stage.frame .lock img{width:26px;height:26px}.stage.frame .ib{width:40px;height:40px}.stage.frame .ib svg{width:19px;height:19px}
 .stage.frame #sharepill{bottom:3.2%}
 body.story .nav{position:fixed;top:50%;z-index:6}
 body.story .nav.prev{left:calc(50% - var(--wf) / 2 - 84px)}body.story .nav.next{left:calc(50% + var(--wf) / 2 + 28px);right:auto}
 @media(min-width:761px){.stage.frame.drawer{left:calc(50% - 210px)}body.story.drawer .nav.prev{left:calc(50% - 210px - var(--wf) / 2 - 84px)}body.story.drawer .nav.next{left:calc(50% - 210px + var(--wf) / 2 + 28px)}}
-@media(max-width:760px){.stage.frame{width:100vw;height:100vh;border-radius:0;top:0;left:0;transform:none}}
+@media(max-width:760px){:root{--hf:min(var(--vh),177.78vw)}.stage.frame{border-radius:0;box-shadow:none}
+ .stage.frame .hud{padding:10px 12px 0}.stage.frame .bars{margin-bottom:10px;gap:4px}.stage.frame .hrow{gap:6px}.stage.frame .hb{gap:6px}
+ .stage.frame .ib{width:36px;height:36px}.stage.frame .ib svg{width:17px;height:17px}.stage.frame .lock{font-size:18px;gap:7px}.stage.frame .lock img{width:24px;height:24px}
+ #sharepill{min-height:44px;font-size:15px;padding:0 20px}#sharemenu .pill{min-height:42px;font-size:14px;padding:0 16px}}
+@media(max-width:420px){.stage.frame .lock span{display:none}}
+.stage{height:var(--vh);bottom:auto}.stage.frame{height:var(--hf)}
 </style>
 <aside class="panel grainui" id="panel" aria-label="Edit panel">
   <div class="ph"><h2>Make it yours</h2><button class="pill dark" id="pclose">Done</button></div>
@@ -2332,8 +2342,13 @@ const BGF={
 const BGL=mk(960,540);let bg=null,BU={},PT={},BGQ;
 function bgInit(){try{bg=BGL.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true})}catch(e){bg=null}if(!bg)return;
  const vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
- const fs=`precision highp float;uniform vec2 R;uniform float T,B,E,M,S,Q;uniform vec4 C1,C2,C3,K;uniform sampler2D P;
- float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+ const fs=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R;uniform float T,B,E,M,S,Q;uniform vec4 C1,C2,C3,K;uniform sampler2D P,NZ;
+ float h21(vec2 i){return texture2D(NZ,(mod(i,256.)+.5)/256.).r;}
  float n2(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),u.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),u.x),u.y);}
  float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;i++){v+=a*n2(p);p=m*p+3.1;a*=.45;}return v/.83;}
  float ring(float D,float ph,float sp,float w,float n){if(D<-w)return 0.;float k=max(floor((D-ph)/sp+.5),0.);float rd=k*sp+ph;float e=abs(D-rd);if(e>w)return 0.;float x=1.-e/w;return x*x*(3.-2.*x)*smoothstep(0.,1.,rd/sp+.35)*clamp(1.-rd/(n*sp),0.,1.);}
@@ -2362,7 +2377,9 @@ function bgInit(){try{bg=BGL.getContext('webgl',{alpha:false,antialias:false,pre
  const p=bg.createProgram();bg.attachShader(p,sh(bg.VERTEX_SHADER,vs));bg.attachShader(p,sh(bg.FRAGMENT_SHADER,fs));bg.linkProgram(p);if(!bg.getProgramParameter(p,bg.LINK_STATUS)){bg=null;return}
  bg.useProgram(p);const b=bg.createBuffer();bg.bindBuffer(bg.ARRAY_BUFFER,b);bg.bufferData(bg.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),bg.STATIC_DRAW);
  const al=bg.getAttribLocation(p,'a');bg.enableVertexAttribArray(al);bg.vertexAttribPointer(al,2,bg.FLOAT,false,0,0);
- ['R','T','B','E','M','S','Q','C1','C2','C3','K','P'].forEach(n=>BU[n]=bg.getUniformLocation(p,n));
+ ['R','T','B','E','M','S','Q','C1','C2','C3','K','P','NZ'].forEach(n=>BU[n]=bg.getUniformLocation(p,n));
+ {const nt=bg.createTexture(),r=rng(77),d=new Uint8Array(256*256);for(let i=0;i<d.length;i++)d[i]=r()*256|0;bg.activeTexture(bg.TEXTURE1);bg.bindTexture(bg.TEXTURE_2D,nt);bg.pixelStorei(bg.UNPACK_ALIGNMENT,1);bg.texImage2D(bg.TEXTURE_2D,0,bg.LUMINANCE,256,256,0,bg.LUMINANCE,bg.UNSIGNED_BYTE,d);
+  bg.texParameteri(bg.TEXTURE_2D,bg.TEXTURE_MIN_FILTER,bg.NEAREST);bg.texParameteri(bg.TEXTURE_2D,bg.TEXTURE_MAG_FILTER,bg.NEAREST);bg.texParameteri(bg.TEXTURE_2D,bg.TEXTURE_WRAP_S,bg.REPEAT);bg.texParameteri(bg.TEXTURE_2D,bg.TEXTURE_WRAP_T,bg.REPEAT);bg.activeTexture(bg.TEXTURE0)}
  for(const k in LUT){const tx=bg.createTexture();bg.bindTexture(bg.TEXTURE_2D,tx);bg.texImage2D(bg.TEXTURE_2D,0,bg.RGBA,256,1,0,bg.RGBA,bg.UNSIGNED_BYTE,LUT[k]);
   bg.texParameteri(bg.TEXTURE_2D,bg.TEXTURE_MIN_FILTER,bg.LINEAR);bg.texParameteri(bg.TEXTURE_2D,bg.TEXTURE_MAG_FILTER,bg.LINEAR);bg.texParameteri(bg.TEXTURE_2D,bg.TEXTURE_WRAP_S,bg.CLAMP_TO_EDGE);bg.texParameteri(bg.TEXTURE_2D,bg.TEXTURE_WRAP_T,bg.CLAMP_TO_EDGE);PT[k]=tx}}
 function bgDraw(c,id,t,beat,live,q){bgRun(c,BGF[id](),t,beat,live,q,1)}
@@ -2372,14 +2389,14 @@ function bgRun(c,g,t,beat,live,q,alpha){const ent=g.ent??(live?eo3(P(t,0,1.3)):1
  bg.viewport(0,0,sw,sh);bg.uniform2f(BU.R,sw,sh);bg.uniform1f(BU.Q,W/sw);bg.uniform1f(BU.T,live?t+ST.clock:12.5);bg.uniform1f(BU.B,live?beat:0);bg.uniform1f(BU.M,g.m);bg.uniform1f(BU.S,g.S);
  let C1=g.C1||[0,0,1,1];if(g.m===4&&live)C1=[C1[0],C1[1],C1[2]*(.2+.8*eback(P(t,.1,1.7))),0];bg.uniform1f(BU.E,g.m===4?Math.min(1,ent*1.5):ent);
  bg.uniform4fv(BU.C1,C1);bg.uniform4fv(BU.C2,g.C2||[0,0,0,0]);bg.uniform4fv(BU.C3,g.C3||[0,0,0,0]);bg.uniform4fv(BU.K,g.K);
- bg.activeTexture(bg.TEXTURE0);bg.bindTexture(bg.TEXTURE_2D,PT[g.pal]);bg.uniform1i(BU.P,0);bg.drawArrays(bg.TRIANGLES,0,3);
+ bg.activeTexture(bg.TEXTURE0);bg.bindTexture(bg.TEXTURE_2D,PT[g.pal]);bg.uniform1i(BU.P,0);bg.uniform1i(BU.NZ,1);bg.drawArrays(bg.TRIANGLES,0,3);
  c.save();c.globalAlpha=alpha??1;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(BGL,0,0,W,H);c.restore()}
 /* ===== landing: the PU mark, then a contour shape grows and melts into liquid, behind the lockup ===== */
 const LPH=[{v:0,pal:'aura',a:0},{v:1,pal:'violet',a:-.7},{v:2,pal:'prism',a:.35},{v:3,pal:'teal',a:0}];
 function sphereMark(c,x,y,r,pal,a){if(!(r>1))return;const L=LUT[pal],col=i=>`rgb(${L[i*4]},${L[i*4+1]},${L[i*4+2]})`;c.save();c.globalAlpha=a;const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,col(175));g.addColorStop(.55,col(115));g.addColorStop(1,col(62));
  c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=g;c.fill();c.drawImage(tinted('logo',INK),x-r*.58,y-r*.64,r*1.16,r*1.27);c.restore()}
 function lockup(c,t,p,o){const L=land(),cx=L?W*.68:W/2,cy=H*(L?.5:.2),s=.88+.12*eback(p),a=cl(p*3);if(a<=0)return;c.save();c.globalAlpha=a;c.translate(cx,cy);c.scale(s,s);c.translate(-cx,-cy);
- const wd=measure(c,WM({t:'2026WRAPPED',size:L?130:120,maxW:L?680:800,fit:1,min:50}));font(c,wd.w,wd.s,wd);const tw=c.measureText('2026WRAPPED').width,bw=wd.h*.92,gap=wd.s*.12,x0=cx-(bw+gap+tw)/2;
+ const wd=measure(c,WM({t:'2026WRAPPED',size:L?130:110,maxW:L?680:660,fit:1,min:50}));font(c,wd.w,wd.s,wd);const tw=c.measureText('2026WRAPPED').width,bw=wd.h*.92,gap=wd.s*.12,x0=cx-(bw+gap+tw)/2;
  c.save();c.beginPath();c.arc(x0+bw/2,cy,bw/2,0,7);c.fillStyle=INK;c.fill();c.lineWidth=bw*.07;c.strokeStyle=HALO;c.stroke();c.drawImage(tinted('logo',LIME),x0+bw*.2,cy-bw*.33,bw*.6,bw*.655);c.restore();
  c.save();c.translate(x0+bw+gap+tw/2,cy);c.transform(1,0,-.2,1,0,0);c.textAlign='center';c.textBaseline='middle';c.fillStyle=INK;txt(c,wd,'2026WRAPPED',0,0);c.restore();
  const br=measure(c,WM({t:'PRESUNIV',size:L?50:48,st:'expanded',sk:.12,maxW:900}));drawBlock(c,br,cx,cy-wd.h/2-br.h-6,99,null);
